@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Linton Windows & Glass — Cobourg, ON | Since 1959</title>
+<meta name="description" content="Windows, doors and glass for Northumberland County since 1959. Supply, installation, glass cutting, reglazing and repairs from our Cobourg shop.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-page="home">
+
+<!-- Preloader (home page only): loads → window opens → we fly through into the site -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pl-stage">
+    <div class="pl-window">
+      <div class="pl-view"><span class="pl-sun"></span><span class="pl-hills"></span><span class="pl-lake"></span></div>
+      <div class="pl-sash l"><i></i></div>
+      <div class="pl-sash r"><i></i></div>
+    </div>
+    <div class="pl-meta">
+      <img src="img/logo-light.png" alt="" class="pl-logo">
+      <div class="pl-bar"><span id="plBar"></span></div>
+      <div class="pl-count"><b id="plCount">0</b>% · <span id="plText">Polishing the glass</span></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, pl = document.getElementById('preloader');
+  root.classList.add('is-loading');
+  const bar = document.getElementById('plBar'), num = document.getElementById('plCount'), txt = document.getElementById('plText');
+  const words = ['Polishing the glass', 'Fitting the sashes', 'Checking the seals', 'Opening up'];
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0 = performance.now(), MIN = quick ? 300 : 1800;
+  let loaded = false, p = 0;
+  addEventListener('load', () => { loaded = true; });
+  setTimeout(() => { loaded = true; }, 7000); // never hang on a slow CDN
+  (function tick() {
+    const cap = loaded && performance.now() - t0 > MIN ? 100 : 90;
+    p += (cap - p) * (cap === 100 ? .14 : .035);
+    if (cap === 100 && p > 99.5) p = 100;
+    bar.style.width = p + '%'; num.textContent = Math.round(p);
+    txt.textContent = words[Math.min(3, Math.floor(p / 26))];
+    if (p < 100) return requestAnimationFrame(tick);
+    pl.classList.add('open');                                    // sashes swing open
+    setTimeout(() => { pl.classList.add('enter'); root.classList.remove('is-loading'); }, quick ? 0 : 1000); // fly through
+    setTimeout(() => pl.remove(), quick ? 300 : 2100);
+  })();
+})();
+</script>
+
+<main>
+  <section class="hero">
+    <canvas class="hero-canvas" id="hero3d" aria-label="Interactive 3D window — click it to open"></canvas>
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow reveal">Cobourg · Northumberland County · Since 1959</span>
+        <h1 class="reveal d1">Windows &amp; glass,<br>built like a <em>promise.</em></h1>
+        <p class="lead reveal d2">Wood and vinyl windows, patio and entrance doors, glass showers and expert glass work — supplied, installed and serviced by the same family-run shop for over six decades.</p>
+        <div class="hero-actions reveal d3">
+          <a href="contact.html#quote" class="btn btn-primary">Book a free estimate <span class="arr">→</span></a>
+          <a href="services.html" class="btn btn-ghost">Explore services</a>
+        </div>
+        <button class="btn btn-ghost toggle-window" id="toggleWin"><span>Open the window</span> ↔</button>
+        <div class="hero-meta reveal d3">
+          <div><b>1959</b><span>Serving since</span></div>
+          <div><b>9+</b><span>Shop &amp; on-site services</span></div>
+          <div><b>1</b><span>Family, start to finish</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-hint"><span class="hint-dot">✦</span><span class="hint-desk">Move your mouse · click the window</span><span class="hint-touch">Tap the window to open · swipe to turn it</span></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Wood &amp; vinyl windows</span><span>Patio doors</span><span>Steel entrance doors</span><span>Awnings</span><span>Glass showers</span><span>Bevelled mirrors</span><span>Sash reglazing</span>
+      <span>Wood &amp; vinyl windows</span><span>Patio doors</span><span>Steel entrance doors</span><span>Awnings</span><span>Glass showers</span><span>Bevelled mirrors</span><span>Sash reglazing</span>
+    </div>
+  </div>
+
+  <section class="story">
+    <div class="container story-grid">
+      <div class="story-visual photo3d reveal">
+        <canvas id="bay3d" aria-label="3D bay window built from a Linton installation photo — tap to fold or flatten"></canvas>
+        <span class="photo-hint"><i></i><span id="bayLabel">Tap to flatten</span></span>
+        <div class="since-badge"><b>67</b><span>Years of craft</span></div>
+      </div>
+      <div>
+        <span class="eyebrow reveal">Our story</span>
+        <h2 class="reveal d1">A craftsman's standard, <em>three generations</em> of homes.</h2>
+        <p class="reveal d2">Since 1959 Linton Windows &amp; Glass has served Northumberland County with high quality window and glass products and services. We work with discerning homeowners, business owners and contractors who value the product, the detail — and the service after installation.</p>
+        <p class="reveal d2">Our foundation of product knowledge and service experience lets us look ahead with optimism. We plan to keep raising the bar, for our many repeat customers and every new one.</p>
+        <div class="sig reveal d3"><b>The Linton team</b><span>— 28 Covert St., Cobourg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">What we install</span><h2>Products chosen to outlast the house.</h2></div>
+        <p class="lead" style="max-width:40ch">Supplied by trusted manufacturers, installed with the highest level of craftsmanship. Visit the showroom to see them in person.</p>
+      </div>
+      <div class="cards">
+        <article class="tilt reveal"><span class="num">01</span><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg></div><h3>Wood &amp; vinyl windows</h3><p>Casement, double-hung, picture and more — sized and fitted to your home.</p></article>
+        <article class="tilt reveal d1"><span class="num">02</span><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="17" rx="1"/><path d="M12 4v17M9 12h1M14 12h1"/></svg></div><h3>Patio doors</h3><p>Smooth-gliding wood and vinyl patio doors that seal tight through winter.</p></article>
+        <article class="tilt reveal d2"><span class="num">03</span><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 21V3h12v18M3 21h18"/><circle cx="15" cy="12" r="1"/><rect x="9" y="6" width="6" height="4"/></svg></div><h3>Steel entrance doors</h3><p>Secure, insulated front doors with decorative glass options.</p></article>
+        <article class="tilt reveal d3"><span class="num">04</span><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18l-2 5H5z"/><path d="M6 12v9M18 12v9"/></svg></div><h3>Awnings</h3><p>Shade and shelter for windows, doors and decks.</p></article>
+        <article class="tilt reveal d3"><span class="num">05</span><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 21V5a2 2 0 0 1 2-2h3v18"/><path d="M14 3h5v18h-5z"/><path d="M8 7v1M8 10v1"/></svg></div><h3>Glass showers</h3><p>Custom frameless and framed enclosures, measured to the millimetre.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" style="padding-top:0">
+    <div class="container feature-grid">
+      <div>
+        <span class="eyebrow reveal">Patio &amp; French doors</span>
+        <h2 class="reveal d1">Step through. <em>Let the light in.</em></h2>
+        <p class="lead reveal d2" style="margin-top:1.2rem">Wood and vinyl patio doors with matching transoms and sidelights — made to measure, hung true and sealed tight against an Ontario winter.</p>
+        <ul class="ticks reveal d3">
+          <li>Custom sizes, transoms &amp; sidelights</li>
+          <li>Wood or low-maintenance vinyl</li>
+          <li>Installed and serviced by our own crew</li>
+        </ul>
+        <a href="contact.html#quote" class="btn btn-primary reveal d3" style="margin-top:1.8rem">Price my doors <span class="arr">→</span></a>
+      </div>
+      <div class="photo3d doors-stage reveal d1">
+        <canvas id="doors3d" aria-label="3D French doors built from a Linton installation photo — tap to open"></canvas>
+        <span class="photo-hint"><i></i><span id="doorsLabel">Tap to open the doors</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <span class="eyebrow">How it works</span>
+      <h2 style="margin-top:.8rem;max-width:18ch">From first visit to the last bead of caulk.</h2>
+      <div class="steps">
+        <div class="step reveal"><b>01</b><h3>Consult</h3><p>Visit our Cobourg showroom or call — we talk through your home, style and budget.</p></div>
+        <div class="step reveal d1"><b>02</b><h3>Measure</h3><p>We measure on site so every unit is made to fit, not forced to.</p></div>
+        <div class="step reveal d2"><b>03</b><h3>Install</h3><p>Our own crew installs with care — diligent, considerate and clean.</p></div>
+        <div class="step reveal d3"><b>04</b><h3>Stand behind it</h3><p>After-installation service is part of the job, not an extra.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container quote reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The workmen were diligent and considerate as well as doing excellent work. It was a pleasure doing business with you a second time."</blockquote>
+      <cite>John Smith<span>Belleville, ON · repeat customer</span></cite>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="js/main.js"></script>
+<script type="module">
+  import { heroScene, bayScene, doorsScene } from './js/scene.js';
+  heroScene(document.getElementById('hero3d'), document.getElementById('toggleWin'));
+  bayScene(document.getElementById('bay3d'), document.getElementById('bayLabel'));
+  doorsScene(document.getElementById('doors3d'), document.getElementById('doorsLabel'));
+</script>
+</body>
+</html>
